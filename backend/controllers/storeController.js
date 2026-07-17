@@ -1,7 +1,8 @@
 const Store = require("../models/storeModel");
 
 const {
-    searchStores
+    searchStores,
+    getOwnerDashboard,
 } = require("../models/storeModel");
 
 exports.createStore = async (req, res) => {
@@ -105,6 +106,36 @@ exports.searchStores = async (req, res) => {
     } catch (err) {
 
         console.error(err);
+
+        res.status(500).json({
+            success: false,
+            message: "Server Error"
+        });
+
+    }
+
+};
+
+exports.ownerDashboard = async (req, res) => {
+
+    try {
+
+        const data = await getOwnerDashboard(req.user.id);
+
+        const averageRating =
+            data.length > 0
+                ? data[0].average_rating
+                : 0;
+
+        res.json({
+            success: true,
+            averageRating,
+            ratings: data
+        });
+
+    } catch (err) {
+
+        console.log(err);
 
         res.status(500).json({
             success: false,

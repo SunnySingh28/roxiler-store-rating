@@ -3,7 +3,8 @@ const router = express.Router();
 
 const {
     register,
-    login
+    login,
+    changePassword,
 } = require("../controllers/authController");
 
 const {
@@ -11,9 +12,13 @@ const {
     isAdmin
 } = require("../middleware/authMiddleware");
 
-router.post("/register", register);
-router.post("/login", login);
+const {
+    validateUser,
+} = require("../middleware/validationMiddleware");
 
+router.post("/register", validateUser,register);
+router.post("/login", login);
+router.put("/change-password", verifyToken, changePassword);
 router.get(
     "/admin",
     verifyToken,

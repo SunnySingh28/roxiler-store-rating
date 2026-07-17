@@ -57,3 +57,9 @@ router.get(
     verifyToken,
     searchStores
 );
+router.get(
+    "/owner-dashboard",
+    verifyToken,
+    isOwner,
+    ownerDashboard
+);

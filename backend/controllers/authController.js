@@ -161,3 +161,66 @@ exports.login = async (req, res) => {
     }
 
 };
+
+// Change Password
+exports.changePassword = async (req, res) => {
+    try {
+
+        const { oldPassword, newPassword } = req.body;
+
+        if (!oldPassword || !newPassword) {
+            return res.status(400).json({
+                success: false,
+                message: "Old and new passwords are required"
+            });
+        }
+
+        const [users] = await db.query(
+            "SELECT * FROM users WHERE id = ?",
+            [req.user.id]
+        );
+
+        if (users.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        const user = users[0];
+
+        const isMatch = await bcrypt.compare(
+            oldPassword,
+            user.password
+        );
+
+        if (!isMatch) {
+            return res.status(400).json({
+                success: false,
+                message: "Old password is incorrect"
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+        await db.query(
+            "UPDATE users SET password = ? WHERE id = ?",
+            [hashedPassword, req.user.id]
+        );
+
+        res.json({
+            success: true,
+            message: "Password updated successfully"
+        });
+
+    } catch (err) {
+
+        console.log(err);
+
+        res.status(500).json({
+            success: false,
+            message: "Server Error"
+        });
+
+    }
+};

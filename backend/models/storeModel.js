@@ -99,3 +99,35 @@ exports.searchStores = async (keyword, userId) => {
 
     return rows;
 };
+
+exports.getOwnerDashboard = async (ownerId) => {
+
+    const [rows] = await db.execute(
+        `
+        SELECT
+            s.id,
+            s.name AS store_name,
+            ROUND(AVG(r.rating),1) AS average_rating,
+            u.name AS user_name,
+            u.email,
+            r.rating
+        FROM stores s
+        LEFT JOIN ratings r
+            ON s.id = r.store_id
+        LEFT JOIN users u
+            ON r.user_id = u.id
+        WHERE s.owner_id = ?
+        GROUP BY
+            s.id,
+            s.name,
+            u.id,
+            u.name,
+            u.email,
+            r.rating
+        ORDER BY u.name ASC
+        `,
+        [ownerId]
+    );
+
+    return rows;
+};
