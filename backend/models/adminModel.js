@@ -68,9 +68,9 @@ exports.getAllUsers = async (filters) => {
             : "id";
 
     const order =
-        filters.order === "asc"
-            ? "ASC"
-            : "DESC";
+        filters.order === "desc"
+            ? "DESC"
+            : "ASC";
 
     query += ` ORDER BY ${sort} ${order}`;
 
@@ -127,18 +127,20 @@ exports.getAllStores = async (filters) => {
     `;
 
     const allowedSort = [
+        "id",
         "name",
         "email",
-        "address"
+        "address",
+        "role"
     ];
 
     const sort = allowedSort.includes(filters.sort)
         ? `s.${filters.sort}`
         : "s.id";
 
-    const order = filters.order === "asc"
-        ? "ASC"
-        : "DESC";
+    const order = filters.order === "desc"
+        ? "DESC"
+        : "ASC";
 
     query += ` ORDER BY ${sort} ${order}`;
 

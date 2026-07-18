@@ -79,7 +79,6 @@ exports.register = async (req, res) => {
 };
 
 // Login User
-// Login User
 exports.login = async (req, res) => {
 
     try {
@@ -109,12 +108,17 @@ exports.login = async (req, res) => {
 
         const user = users[0];
 
+        console.log("Entered Password:", password);
+        console.log("Stored Hash:", user.password);
+
         // Compare Password
 
         const isMatch = await bcrypt.compare(
             password,
             user.password
         );
+        
+        console.log("Password Match:", isMatch);
 
         if (!isMatch) {
             return res.status(401).json({
