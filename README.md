@@ -4,28 +4,28 @@ A Full Stack Store Rating System built using **React.js, Express.js and MySQL**.
 
 ---
 
-## 🚀 Tech Stack
+# Tech Stack
 
-### Frontend
+# Frontend
 - React.js
 - React Router DOM
 - Axios
 - Tailwind CSS
 
-### Backend
+# Backend
 - Node.js
 - Express.js
 - JWT Authentication
 - bcryptjs
 
-### Database
+# Database
 - MySQL
 
 ---
 
-# ✨ Features
+# Features
 
-## 👨‍💼 Admin
+# Admin
 
 - Secure Login
 - Dashboard Statistics
@@ -42,7 +42,7 @@ A Full Stack Store Rating System built using **React.js, Express.js and MySQL**.
 
 ---
 
-## 👤 User
+# User
 
 - Register
 - Login
@@ -55,7 +55,7 @@ A Full Stack Store Rating System built using **React.js, Express.js and MySQL**.
 
 ---
 
-## 🏪 Store Owner
+# Store Owner
 
 - Login
 - Change Password
@@ -65,7 +65,7 @@ A Full Stack Store Rating System built using **React.js, Express.js and MySQL**.
 
 ---
 
-# 🔒 Authentication
+# Authentication
 
 - JWT Authentication
 - Protected Routes
@@ -74,7 +74,7 @@ A Full Stack Store Rating System built using **React.js, Express.js and MySQL**.
 
 ---
 
-# ✅ Form Validations
+# Form Validations
 
 - Name (20–60 Characters)
 - Address (Maximum 400 Characters)
@@ -84,7 +84,7 @@ A Full Stack Store Rating System built using **React.js, Express.js and MySQL**.
 
 ---
 
-# 📂 Project Structure
+# Project Structure
 
 ```
 Frontend
@@ -108,9 +108,9 @@ Backend
 
 ---
 
-# ⚙️ Installation
+# Installation
 
-## Backend
+# Backend
 
 ```bash
 cd backend
@@ -118,7 +118,7 @@ npm install
 npm start
 ```
 
-## Frontend
+# Frontend
 
 ```bash
 cd frontend
@@ -128,7 +128,7 @@ npm run dev
 
 ---
 
-# 🛠 Environment Variables
+# Environment Variables
 
 Backend `.env`
 
@@ -145,18 +145,25 @@ JWT_SECRET=your_secret
 
 ---
 
-# 📸 Screenshots
-
-- Login
-- Signup
-- Admin Dashboard
-- User Dashboard
-- Owner Dashboard
 
 
+# Screenshots
 
----
+![Login Page](screenshots/login.png)
 
-# 👨‍💻 Author
+
+![Signup Page](screenshots/signup.png)
+
+
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+
+![Owner Dashboard](screenshots/owner-dashboard.png)
+
+
+![User Dashboard](screenshots/user-dashboard.png)
+
+
+#  Author
 
 Rajiv Ranjan
